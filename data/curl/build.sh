@@ -234,7 +234,7 @@ function build_corpus() {
     mkdir -p $LIB_BUILD/corpus
     for TARGET in $FUZZ_TARGETS
     do
-        unzip -o $OUT/oss_fuzzer/${TARGET}_seed_corpus.zip -d $LIB_BUILD/corpus 1 > /dev/null
+        unzip -o $OUT/oss_fuzzer/${TARGET}_seed_corpus.zip -d $LIB_BUILD/corpus > /dev/null
     done
     #minimize_corpus
     #rm $LIB_BUILD/corpus/oss-fuzz-gen*
