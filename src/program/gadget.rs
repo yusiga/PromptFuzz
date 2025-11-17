@@ -395,6 +395,18 @@ pub mod func_gadget {
             }
             if let Clang::FunctionDecl(fd) = &child.kind {
                 let name = fd.get_name();
+                // 添加代码：提前检查 ban 列表
+                if let Some(ban_funcs) = &deopt.config.ban {
+                    let should_skip = ban_funcs.iter().any(|ban_func| {
+                        let re = Regex::new(ban_func).unwrap();
+                        re.is_match(&name)
+                    });
+                    if should_skip {
+                        log::debug!("Skipping banned function: {}", name);
+                        continue;
+                    }
+                }
+                // 继续原有逻辑
                 log::trace!("parse gadget: {name}");
                 let params = fd.get_params(child);
                 let alias_ret_type = fd.get_ret_type();
