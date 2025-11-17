@@ -1,0 +1,17 @@
+project_name: ffmpeg
+static_lib_name: libavcodec.a
+dyn_lib_name: libavcodec.so
+ban:
+  - avcodec_align_dimensions2
+extra_c_flags:
+  - -lavformat
+  - -lavutil
+  - -lswresample
+  - -lswscale
+  - -lm
+  - -lz
+  - -lpthread
+disable_fmemopen: true
+rss_limit_mb: 2048
+asan_option: allocator_may_return_null=1:detect_leaks=0
+desc: "FFmpeg is a complete, cross-platform solution to record, convert and stream audio and video. It includes libavcodec - the leading audio/video codec library."
